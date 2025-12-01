@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Coin</title>
+    <style>
+        body {
+            text-align: center;
+            background: #111;
+            color: white;
+            font-family: Arial;
+        }
+        .coin {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: gold;
+            margin: 50px auto;
+            line-height: 150px;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px gold;
+        }
+        .btn {
+            padding: 15px 25px;
+            background: #333;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>💰 Кликни по монетке!</h1>
+
+    <div class="coin" onclick="addCoin()">💰</div>
+
+    <h2>Баланс: <span id="balance">0</span></h2>
+
+    <div class="btn" onclick="openCase()">Открыть кейс 🎁</div>
+
+    <script>
+        let balance = 0;
+
+        function addCoin() {
+            balance++;
+            document.getElementById("balance").innerText = balance;
+        }
+
+        function openCase() {
+            if (balance < 10) {
+                alert("Не хватает монет! Нужно 10 💰");
+                return;
+            }
+
+            balance -= 10;
+            document.getElementById("balance").innerText = balance;
+
+            const skins = [
+                "AK-47 | Redline",
+                "AWP | Asiimov",
+                "Desert Eagle | Blaze",
+                "USP-S | Orion",
+                "AWP | Dragon Lore (удача!)"
+            ];
+
+            let win = skins[Math.floor(Math.random() * skins.length)];
+            alert("Ты выбил: " + win);
+        }
+    </script>
+
+</body>
+</html>
